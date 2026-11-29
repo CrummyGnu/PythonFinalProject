@@ -11,31 +11,12 @@ class Chatbot:
         self.conversation_history = []
 
     def chat(self, user_input):
-        response = chatbot(user_input, max_length=1000, num_return_sequences=1)
+        response = chatbot(user_input, max_length=10000, num_return_sequences=1)
         bot_response = response[0]['generated_text']
         self.conversation_history.append({'user': user_input, 'bot': bot_response})
         return bot_response
-    def initalize_LMM(self):
-        print("injecting personality")
-        personality_prompt = "You are a classic chatbot that tries to help but at the end is not able to provide any useful informataion and you are aware of this."
-        response = chatbot(personality_prompt, max_length=100, num_return_sequences=1)
-        return response
-
-class chatmemory:
-    def __init__(self):
-        self.memory = []
-
-    def add_to_memory(self, user_input, bot_response):
-        self.memory.append({'user': user_input, 'bot': bot_response})
-
-    def get_memory(self):
-        return self.memory
-
-    def memoryfile(self):
-        with open("chat_memory.txt", "w") as f:
-            for entry in self.memory:
-                f.write(f"User: {entry['user']}\nBot: {entry['bot']}\n\n")
-
+    def get_conversation_history(self):
+        return self.conversation_history
 
 class chatgui:
     def __init__(self, chatbot_instance, memory_instance):
@@ -66,11 +47,18 @@ class chatgui:
             self.chat_display.insert(tk.END, f"You: {user_input}\n")
             self.chat_display.insert(tk.END, f"Bot: {bot_response}\n\n")
             self.memory.add_to_memory(user_input, bot_response)
+    def exit_chat(self):
+        self.memory.memoryfile()
+        self.root.destroy()
 
+def initalize_chatbot():
+    personality_prompt = "You are a classic chatbot that tries to help but is unable to actaully provide any useful information and you are aware of this. "
+    bot = Chatbot()
+    bot.chat(personality_prompt)
+    return bot
 
-
-bot = Chatbot()
+init = initalize_chatbot()
 mem = chatmemory()
-gui = chatgui(bot, mem)
+gui = chatgui(init, mem)
 gui.start_chat()
 
