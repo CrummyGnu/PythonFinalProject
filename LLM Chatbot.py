@@ -1,5 +1,5 @@
 from transformers import pipeline
-
+import tkinter as tk
 # Load the pre-trained model and tokenizer
 model_name = "Qwen/Qwen2.5-7B-Instruct"
 chatbot = pipeline("text-generation", model=model_name)
@@ -36,23 +36,41 @@ class chatmemory:
             for entry in self.memory:
                 f.write(f"User: {entry['user']}\nBot: {entry['bot']}\n\n")
 
+
 class chatgui:
     def __init__(self, chatbot_instance, memory_instance):
         self.chatbot = chatbot_instance
         self.memory = memory_instance
 
     def start_chat(self):
-        print("Welcome to the Chatbot! Type 'exit' to end the conversation.")
-        while True:
-            user_input = input("You: ")
-            if user_input.lower() == 'exit':
-                break
+        self.root = tk.Tk()
+        self.root.title("Chatbot")
+
+        self.chat_display = tk.Text(self.root, height=20, width=50)
+        self.chat_display.pack()
+
+        self.user_input = tk.Entry(self.root, width=50)
+        self.user_input.pack()
+        self.user_input.bind("<Return>", self.send_message)
+
+        self.send_button = tk.Button(self.root, text="Send", command=self.send_message)
+        self.send_button.pack()
+
+        self.root.mainloop()
+
+    def send_message(self, event=None):
+        user_input = self.user_input.get()
+        if user_input:
+            self.user_input.delete(0, tk.END)
             bot_response = self.chatbot.chat(user_input)
-            print(f"Bot: {bot_response}")
+            self.chat_display.insert(tk.END, f"You: {user_input}\n")
+            self.chat_display.insert(tk.END, f"Bot: {bot_response}\n\n")
             self.memory.add_to_memory(user_input, bot_response)
-        self.memory.memoryfile()
+
+
 
 bot = Chatbot()
 mem = chatmemory()
 gui = chatgui(bot, mem)
 gui.start_chat()
+
