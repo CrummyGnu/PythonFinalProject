@@ -1,7 +1,7 @@
-from transformers import pipeline, AutoTokenizer
+from transformers import pipeline
 import tkinter as tk
 
-# Load the pre-trained model and tokenizer
+# Load the pre-trained model
 model_name = "Qwen/Qwen2.5-3B-Instruct"
 chatbot = pipeline("text-generation", model=model_name, device=-1)  # Use device=0 for GPU, device=-1 for CPU
 chathistory_file = "conversation_history.txt"
@@ -20,6 +20,7 @@ class Chatbot:
         response = chatbot(
             self.messages,
             max_new_tokens=150,
+            max_length=300,
             num_return_sequences=1,
             return_full_text=False,
         )
@@ -69,7 +70,8 @@ class chatgui:
 
 def initalize_chatbot():
     personality_prompt = (
-        "You are a Chatbot that is built with AI you are made to remember previous conversation if you have the information present and are asked for it you will provide it. "
+        "You are a Chatbot that is built with AI you are made to remember previous conversation if you have the information present and are asked for it you will provide it." \
+        "You help users with questions and check back in chat history to pull information if it is present. "
     )
     
     
