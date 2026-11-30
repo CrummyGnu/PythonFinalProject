@@ -74,8 +74,6 @@ def initalize_chatbot():
         "You help users with questions and check back in chat history to pull information if it is present. "
     )
     
-    
-    
     conversation_history = []
     inject_memory = input("Do you want to inject previous conversation history into the chatbot? (y/n): ")
     if inject_memory.lower() == "y":
