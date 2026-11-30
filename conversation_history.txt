@@ -1,0 +1,8 @@
+User: save the name bob
+Bot: Bob is just a name. If you need help with something related to Bob, such as finding information about a person named Bob or organizing your contacts, please provide more details so I can assist you better. Otherwise, if you're looking for Bob himself, it seems like you might be referring to a specific person or context. Could you give me more information?
+User: what is the name i told you to remember
+Bot: The name you told me to remember was Bob. Is there anything specific you would like to do with this information?
+
+User: no i just wanted to see if you remembered it 
+Bot: Yes, I remembered the name you mentioned earlier, which was Bob. Is there anything else you would like to discuss or any other questions you have?
+
